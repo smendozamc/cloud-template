@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=saray
+      - DB_PASSWORD=password
+      - DB_NAME=users
+      - PROD=true
+  db:
+    image: postgres:18
+    environment:
+      - POSTGRES_USER=saray
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=users
+    volumes:
+      - datos:/var/lib/postgresql
+volumes:
+  datos:
